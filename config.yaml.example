@@ -1,0 +1,155 @@
+# Google Ads Reporting Automation - Configuration Template
+# Copy this file to config.yaml and fill in your actual values
+# NEVER commit config.yaml to version control (it's in .gitignore)
+
+# =============================================================================
+# GOOGLE ADS API CREDENTIALS
+# =============================================================================
+# Get these from Google Cloud Console and Google Ads
+# See SETUP_GUIDE.md for detailed instructions
+
+google_ads:
+  # Your Google Ads Developer Token (from Google Ads UI > Tools > API Center)
+  developer_token: "YOUR_DEVELOPER_TOKEN_HERE"
+
+  # OAuth2 credentials from Google Cloud Console
+  client_id: "YOUR_CLIENT_ID.apps.googleusercontent.com"
+  client_secret: "YOUR_CLIENT_SECRET"
+  refresh_token: "YOUR_REFRESH_TOKEN"
+
+  # Optional: Use a specific API version (defaults to latest stable)
+  # api_version: "v16"
+
+  # Login customer ID (MCC account if using one, without dashes)
+  # This is the account you use to log in, which may be different from
+  # the accounts you're pulling data from
+  login_customer_id: "1234567890"
+
+# =============================================================================
+# ACCOUNTS TO REPORT ON
+# =============================================================================
+# List all Google Ads customer IDs you want to include in reports
+# Use account IDs without dashes (e.g., 1234567890 not 123-456-7890)
+
+accounts:
+  # NodeMaven campaigns - add all your account IDs here
+  - customer_id: "1234567890"
+    name: "NodeMaven - US"
+
+  - customer_id: "2345678901"
+    name: "NodeMaven - UK"
+
+  - customer_id: "3456789012"
+    name: "NodeMaven - EU"
+
+# =============================================================================
+# REPORT SETTINGS
+# =============================================================================
+
+reports:
+  # Output directory for generated reports
+  output_directory: "./reports"
+
+  # Report types to generate
+  weekly:
+    enabled: true
+    # Number of days for "this week" (default: 7)
+    days: 7
+    # Include week-over-week comparison
+    include_comparison: true
+
+  monthly:
+    enabled: true
+    # Number of days for "this month" (default: 30)
+    days: 30
+    # Include month-over-month comparison
+    include_comparison: true
+
+  # Tabs to include in Excel reports
+  tabs:
+    overview: true
+    campaigns: true
+    ad_groups: true
+    keywords: true
+    geographic: true
+    search_terms: true
+
+# =============================================================================
+# PERFORMANCE THRESHOLDS
+# =============================================================================
+# Used for conditional formatting in Excel reports
+
+thresholds:
+  # ROAS thresholds for color coding
+  roas:
+    excellent: 4.0    # >= this value = green
+    poor: 2.0         # <= this value = red
+
+  # CTR thresholds (as percentages)
+  ctr:
+    excellent: 3.0    # >= 3% = green
+    poor: 1.0         # <= 1% = red
+
+  # CPA thresholds (in your account's currency)
+  cpa:
+    excellent: 50.0   # <= this value = green
+    poor: 150.0       # >= this value = red
+
+# =============================================================================
+# FILTERING OPTIONS
+# =============================================================================
+
+filters:
+  # Minimum impressions to include in reports (reduces noise)
+  min_impressions: 0
+
+  # Minimum clicks to include
+  min_clicks: 0
+
+  # Campaign status filter: "ALL", "ENABLED", "PAUSED"
+  campaign_status: "ALL"
+
+  # Campaign types to include (leave empty for all)
+  # Options: SEARCH, DISPLAY, SHOPPING, VIDEO, PERFORMANCE_MAX, etc.
+  campaign_types: []
+
+  # Exclude campaigns by name pattern (regex supported)
+  exclude_campaigns: []
+  # Example:
+  # exclude_campaigns:
+  #   - ".*Test.*"
+  #   - ".*OLD.*"
+
+# =============================================================================
+# LOGGING CONFIGURATION
+# =============================================================================
+
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+
+  # Log file path (set to null for console only)
+  file: "./logs/google_ads_reporter.log"
+
+  # Maximum log file size in MB before rotation
+  max_size_mb: 10
+
+  # Number of backup log files to keep
+  backup_count: 5
+
+# =============================================================================
+# ADVANCED SETTINGS
+# =============================================================================
+
+advanced:
+  # Number of retries for API calls
+  max_retries: 3
+
+  # Delay between retries (seconds)
+  retry_delay: 5
+
+  # Request timeout (seconds)
+  timeout: 300
+
+  # Maximum rows per API request
+  page_size: 10000
