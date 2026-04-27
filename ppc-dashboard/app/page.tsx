@@ -21,6 +21,7 @@ interface AccountSummary {
   avgCpc: number;
   impressionShare: number;
   daily: { date: string; spend: number; revenue: number; conversions: number; signUps: number }[];
+  demo?: boolean;
 }
 
 interface Campaign {
@@ -136,6 +137,16 @@ export default function Dashboard() {
       </header>
 
       <main className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-6">
+        {metrics?.demo && (
+          <div className="bg-indigo-950/60 border border-indigo-700/40 rounded-xl px-5 py-3 flex items-center gap-3">
+            <span className="text-indigo-400 text-lg">🔍</span>
+            <div>
+              <p className="text-sm text-indigo-300 font-medium">Demo mode — showing sample data</p>
+              <p className="text-xs text-indigo-500 mt-0.5">Add your credentials to <code className="bg-indigo-900/40 px-1 rounded">.env.local</code> to connect your real Google Ads account.</p>
+            </div>
+          </div>
+        )}
+
         {error && (
           <div className="bg-red-950/60 border border-red-800/40 rounded-xl px-5 py-4 text-red-300 text-sm">
             <strong>Error:</strong> {error}

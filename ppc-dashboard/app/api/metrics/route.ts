@@ -2,11 +2,18 @@ import { NextRequest, NextResponse } from 'next/server';
 import { fetchAccountMetrics } from '@/lib/google-ads';
 import { cacheGet, cacheSet } from '@/lib/cache';
 import { runAlertChecks } from '@/lib/alerts';
+import { generateMockMetrics } from '@/lib/mock-data';
+
+const isDemoMode = !process.env.GOOGLE_ADS_DEVELOPER_TOKEN;
 
 export async function GET(req: NextRequest) {
   const days = Number(req.nextUrl.searchParams.get('days') || 30);
-  const cacheKey = `metrics:${days}`;
 
+  if (isDemoMode) {
+    return NextResponse.json({ ...generateMockMetrics(days), demo: true });
+  }
+
+  const cacheKey = `metrics:${days}`;
   const cached = cacheGet(cacheKey);
   if (cached) {
     return NextResponse.json(cached);

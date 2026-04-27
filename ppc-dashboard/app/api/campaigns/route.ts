@@ -1,11 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { fetchCampaigns } from '@/lib/google-ads';
 import { cacheGet, cacheSet } from '@/lib/cache';
+import { generateMockCampaigns } from '@/lib/mock-data';
+
+const isDemoMode = !process.env.GOOGLE_ADS_DEVELOPER_TOKEN;
 
 export async function GET(req: NextRequest) {
   const days = Number(req.nextUrl.searchParams.get('days') || 30);
-  const cacheKey = `campaigns:${days}`;
 
+  if (isDemoMode) {
+    return NextResponse.json(generateMockCampaigns());
+  }
+
+  const cacheKey = `campaigns:${days}`;
   const cached = cacheGet(cacheKey);
   if (cached) {
     return NextResponse.json(cached);
